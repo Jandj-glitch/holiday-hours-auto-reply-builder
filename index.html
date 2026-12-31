@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holiday Hours Auto-Reply Builder — Deadpan Chibi</title>
+<style>body{font-family:system-ui,Arial,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.5;color:#17202a}label{display:block;margin:14px 0 4px;font-weight:600}input,select,textarea{width:100%;padding:10px;border:1px solid #bbb;border-radius:8px;box-sizing:border-box}button{background:#111;color:#fff;border:0;padding:12px 20px;border-radius:8px;cursor:pointer;margin:16px 8px 16px 0}.cta{background:#fff7e6;border:1px solid #f0c36d;padding:16px;border-radius:12px}pre{white-space:pre-wrap;background:#f6f8fa;padding:16px;border-radius:12px}</style></head>
+<body><h1>Holiday Hours Auto-Reply Builder</h1>
+<p>Free tool for small shops: turn your holiday closure into a DM away message, an order-confirmation note, and a pinned-post caption — so customers stop asking “Are you open?”</p>
+<label>Shop name</label><input id="shop" placeholder="e.g. Sunny Candle Co.">
+<label>Closed dates</label><input id="closed" placeholder="e.g. Dec 31 – Jan 1">
+<label>Reopen date</label><input id="reopen" placeholder="e.g. Jan 2">
+<label>Shipping resumes</label><input id="ship" placeholder="e.g. Jan 3">
+<label>Tone</label><select id="tone"><option>Friendly</option><option>Direct</option><option>Playful / Deadpan</option></select>
+<label>Backup link (optional: FAQ, tracking, or sale page)</label><input id="link" placeholder="https://…">
+<button id="gen">Generate</button><button id="copy">Copy output</button>
+<pre id="out">Your copy-ready messages will appear here.</pre>
+<div class="cta"><strong>Deadpan Chibi / Chibi Tỉnh Bơ</strong> — preview-first product videos for small shops.<br>Founding pricing: $3 trial product video for the first 5 shops only · $5 design · five designs $8 · video+design pack $9. Preview first — pay only if you like it. Find us on X: @Johnsonjaebamy</div>
+<script>
+const v=id=>document.getElementById(id).value.trim();
+document.getElementById('gen').onclick=()=>{
+ const shop=v('shop')||'our shop',closed=v('closed')||'the holidays',reopen=v('reopen')||'soon',ship=v('ship')||reopen,tone=v('tone'),link=v('link');
+ const extra=link?(' More info: '+link):'';
+ const open={Friendly:'Hi there, thanks for messaging '+shop+'! 🎉',Direct:'Thanks for contacting '+shop+'.','Playful / Deadpan':'Hello. '+shop+' is briefly pretending to be a closed door.'}[tone];
+ const dm=open+' We are closed '+closed+' and reopen '+reopen+'. Orders placed now ship from '+ship+'. We will reply properly when we are back.'+extra;
+ const note='Holiday hours: '+shop+' is closed '+closed+'. We reopen '+reopen+', and shipping resumes '+ship+'. Thanks for your patience — your order is safe with us.'+extra;
+ const caption='📌 Holiday hours at '+shop+': closed '+closed+', back '+reopen+'. Shipping resumes '+ship+'. Place your order anytime; we will pack it when we return.'+extra+' #smallshop #holidayhours';
+ document.getElementById('out').textContent='1) DM AWAY MESSAGE ('+dm.length+' chars)\n'+dm+'\n\n2) ORDER CONFIRMATION / EMAIL FOOTER NOTE\n'+note+'\n\n3) STORY / PINNED POST CAPTION\n'+caption;
+};
+document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById('out').textContent);document.getElementById('copy').textContent='Copied!';}catch(e){alert('Select the output and copy manually.');}};
+</script></body></html>
